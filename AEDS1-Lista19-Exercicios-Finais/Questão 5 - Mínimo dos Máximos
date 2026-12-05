@@ -1,0 +1,44 @@
+#include <iostream>
+using namespace std;
+
+const int N = 3;
+
+double minimoDosMaximos(double M[][N]) {
+    double menorDosMaiores = M[0][0];
+
+    // maior da primeira linha
+    for (int k = 0; k < N; k++) {
+        if (M[0][k] > menorDosMaiores) {
+            menorDosMaiores = M[0][k];
+        }
+    }
+
+    for (int i = 0; i < N; i++) {
+        double maiorLinha = M[i][0];
+        for (int j = 0; j < N; j++) {
+            if (M[i][j] > maiorLinha) {
+                maiorLinha = M[i][j];
+            }
+        }
+        if (maiorLinha < menorDosMaiores) {
+            menorDosMaiores = maiorLinha;
+        }
+    }
+    return menorDosMaiores;
+}
+
+int main() {
+    double M[N][N];
+
+    cout << "Preencha a matriz:" << endl;
+    for (int i = 0; i < N; i++) {
+        for (int j = 0; j < N; j++) {
+            cout << "M[" << i << "][" << j << "]: ";
+            cin >> M[i][j];
+        }
+    }
+
+    cout << "Minimo dos maximos: " << minimoDosMaximos(M) << endl;
+
+    return 0;
+}
