@@ -1,0 +1,61 @@
+#include <iostream>
+#include <string>
+#include <cctype> // para tolower
+using namespace std;
+
+// busca a letra com laço, ignorando maiúscula/minúscula
+bool buscaIterativa(string texto, char chave) {
+    bool achou = false;
+    int i = 0;
+    
+    // continua enquanto houver letras e ainda não achou
+    while(i < texto.length() && !achou){
+        if (tolower(texto[i]) == tolower(chave)) {
+                achou = true;
+        }
+        i++;
+    }
+    return achou;
+}
+
+// busca a letra com recursão, ignorando maiúscula/minúscula
+bool buscaRecursiva(string texto, char chave, int pos) {
+    bool resultado;
+    
+    if (pos >= texto.length()){
+        resultado = false; // chegou ao fim e não achou
+    }else if(tolower(texto[pos]) == tolower(chave)){
+        resultado = true; // achou a letra
+    }else{
+        resultado = buscaRecursiva(texto, chave, pos+1); // tenta a próxima posição
+    }
+
+    return resultado;
+}
+
+int main() {
+    string texto;
+    char chave;
+
+    cout << "Digite a palavra: ";
+    cin >> texto;
+
+    cout << "Digite a letra: ";
+    cin >> chave;
+
+    // versão iterativa
+    if (buscaIterativa(texto, chave)) {
+        cout << "Iterativa: a letra " << chave << " foi encontrada" << endl;
+    } else {
+        cout << "Iterativa: a letra " << chave << " nao foi encontrada" << endl;
+    }
+
+    // versão recursiva (começa na posição 0)
+    if (buscaRecursiva(texto, chave, 0)) {
+        cout << "Recursiva: a letra " << chave << " foi encontrada" << endl;
+    } else {
+        cout << "Recursiva: a letra " << chave << " nao foi encontrada" << endl;
+    }
+
+    return 0;
+}
