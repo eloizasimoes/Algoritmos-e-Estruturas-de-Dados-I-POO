@@ -1,0 +1,237 @@
+EXERCÍCIOS FINAIS EM C++
+
+==================================================
+PARTE I: ARRANJOS E NÚMERO ALEATÓRIO
+==================================================
+
+1) Um vetor deve guardar as atividades a serem executadas:
+"brincar", "jogar", "dancar", "trabalhar", "estudar", "cantar"
+
+Jogo: lançar um dado [1..6]. O valor do dado deve corresponder à respectiva atividade: 1=brincar; 2=jogar e assim por diante.
+
+Ao pedir para lançar o dado, o programa deverá escrever na tela o número sorteado e, em seguida, qual a atividade a ser praticada.
+
+==================================================
+PARTE II: ARRANJOS E ESTRUTURAS DE REPETIÇÃO
+==================================================
+
+2) Utilizando for-each, escrever o vetor abaixo:
+string dias_semana[] = {"domingo","segunda","terca","quarta","quinta","sexta","sábado"};
+
+3) Construa uma função que calcule o produto de duas matrizes do tipo real, de dimensão NUM_LIN x NUM_COL. Teste-a a partir da função principal.
+
+4) Diz-se que uma linha L domina uma coluna C se todos os elementos da linha L são maiores que os elementos correspondentes na coluna C.
+
+Exemplo ilustrativo: dada a matriz
+1 2 3
+4 5 6
+7 8 9
+
+Se quisermos verificar se a primeira linha domina a segunda coluna, comparamos os seguintes elementos:
+  Primeira linha: 1, 2, 3
+  Segunda coluna: 2, 5, 8
+e observamos que 1 não é maior que 2; 2 não é maior que 5; 3 não é maior que 8: logo, não domina.
+
+Por outro lado, se desejarmos verificar se a terceira linha domina a primeira coluna:
+  Terceira linha: 7, 8, 9
+  Primeira coluna: 1, 4, 7
+observamos que a terceira linha domina a primeira coluna, uma vez que 7 é maior que 1; 8 é maior que 4; 9 é maior que 7.
+
+Questão: Construa uma função com abordagem iterativa que receba três parâmetros: uma matriz quadrada de reais; um valor inteiro relativo à linha (i); um valor inteiro relativo à coluna (j). A função deverá verificar se a linha (i) domina a coluna (j), retornando verdadeiro, caso domine, ou falso, caso contrário.
+
+5) É o "Mínimo dos Máximos" um problema clássico da Teoria dos Jogos, que visa encontrar a melhor estratégia para um jogador. Ele consiste em buscar o menor valor entre os maiores valores de cada linha de uma matriz.
+
+Dada uma matriz de dimensão N x N, composta por elementos distintos, o algoritmo deverá, para cada linha da matriz:
+1º - Identificar o maior elemento daquela linha
+2º - Ao final, determinar o menor valor entre esses valores máximos de cada linha.
+
+Exemplo ilustrativo: dada a matriz
+-2  8  5
+ 7  3  9
+-1 -6 -4
+Maiores de cada linha: 8 (linha 1); 9 (linha 2); -1 (linha 3)
+Menor entre eles: -1
+Resultado esperado: -1
+
+Questão: Construa uma função que receba uma matriz quadrada de reais e calcule e retorne o seu Mínimo dos Máximos.
+
+==================================================
+PARTE III: ABORDAGEM ITERATIVA VERSUS ABORDAGEM RECURSIVA
+==================================================
+
+6) Construa um programa que sorteie seis números para o jogo da Megasena. São seis números. Cada número pode estar em um intervalo fechado de 1 a 60 (note que zero não é permitido).
+a) Versão iterativa
+b) Versão recursiva
+
+7) Construa uma função que receba uma string e uma letra chave de pesquisa. A função booleana deverá verificar se há ocorrências ou não da letra chave da pesquisa naquela string. Teste-a a partir da função principal.
+a) Modo iterativo
+b) Modo recursivo
+
+8) Ler um número e informar se é ele um número natural perfeito ou não.
+a) Versão iterativa
+b) Versão recursiva
+
+==================================================
+PARTE IV: OO - MANIPULAÇÃO DE ARRANJOS COM PONTEIROS PARA OBJETOS
+==================================================
+
+9) Uma Cidade é descrita pelos seguintes atributos:
+   nomeCidade     // uma string
+   distanciaBH;   // distância de Belo Horizonte, em km, um valor inteiro
+
+a) Construa uma classe que descreva uma cidade provendo encapsulamento aos dados. Implemente os métodos públicos que os manipule (sets e gets).
+
+Um outro método da classe deverá receber uma distância por parâmetro e retornar verdadeiro se a distância da cidade do objeto corrente for menor ou igual à chave da pesquisa, ou falso, caso contrário.
+
+Considere um vetor de ponteiros para cidades de tamanho igual a TAM, sendo TAM uma variável global que armazena o número de cidades cadastradas.
+
+Uma funcionalidade foi concebida para dar dicas de turismo com bate-e-volta (passeio sem precisar de estadias). Construa uma função que receba um vetor de ponteiros para cidades e liste todas as cidades localizadas em um raio máximo de 60 quilômetros da capital.
+
+b) Construa uma versão recursiva para a função acima.
+
+c) Utilizando a abordagem recursiva, implemente uma função que receba o vetor acima e calcule e retorne o número de cidades com distância maior que uma chave de pesquisa também parametrizada.
+
+10) Para a classe Aluno do Trabalho:
+Ler um vetor de ponteiros para 5 alunos: nome e data de nascimento.
+Utilizando for-each, listar quantos alunos têm nome com mais de 5 letras.
+
+11) Considere duas strings, A e B, ambas de tamanho físico igual a MAX.
+
+Um método deverá calcular e retornar o número de elementos iguais, a partir de seu início, entre as duas strings. Por exemplo, para uma entrada A igual a "PUC MINAS" e B igual a "PUC", a saída é 3, uma vez que apenas os três primeiros caracteres são iguais nas duas strings.
+
+Argumentos: as duas strings objetos da comparação. Ajuste os parâmetros para o caso recursivo.
+Valor gerado: o método deverá retornar um valor inteiro relativo ao número de caracteres iguais a partir do início de cada uma das strings.
+
+Obs: lembre-se que o término de uma string é definido por '\0'.
+
+Considere declarada a seguinte classe:
+
+class myString {
+public :
+    static int tamanhoIgual(string A, string B);
+    static int tamanhoIgualRec(string A, string B);
+};
+
+int main() {
+    cout << "\nDigite as duas strings: ";
+    string A, B;
+    cin >> A >> B;
+    cout << "\nCaracteres iguais desde o início (iterativo)" << myString::tamanhoIgual(A, B);
+    cout << "\nCaracteres iguais desde o início (recursivo)" << myString::tamanhoIgualRec(A, B);
+    return 0;
+}
+
+a) Implemente o método iterativo: static int tamanhoIgual(string A, string B)
+b) Implemente o método recursivo: static int tamanhoIgualRec(string A, string B)
+
+12) Na Teoria dos Sistemas, define-se o elemento MINMAX de uma matriz como sendo o maior elemento da linha onde se encontra o menor elemento da matriz. Para a classe abaixo, construa um método que receba uma matriz de reais e calcule e retorne seu MINMAX. A tarefa desta função deverá ser distribuída em outras funções.
+
+class myMatrizes {
+public :
+    static double minmax(double M[][MAX_COL]);
+};
+
+int main() {
+    double M[MAX_LIN][MAX_COL];
+    leia(M);
+    cout << "\nMINMAX é igual a " << myMatrizes::minmax(M);
+}
+
+Implemente a função static double minmax(double M[][MAX_COL]) da classe myMatrizes. Observe ser ela evocada com o envio de uma matriz já preenchida.
+
+13) Um veículo pode se especializar em carro ou em moto.
+
+São propriedades comuns a carro e moto: modelo, uma string; ano de fabricação, um valor inteiro.
+Quando um veículo se especializa em carro, acrescenta-se o atributo tração, uma string.
+Quando um veículo se especializa em moto, acrescenta-se o atributo cilindradas, um valor inteiro.
+
+Considere as seguintes instruções:
+
+Veiculo* veiculo[4];
+veiculo[0] = new Carro("Gol", 2020, "dianteira");
+veiculo[1] = new Carro();
+veiculo[2] = new Moto();
+veiculo[3] = new Moto("XL125", 2019, 125);
+cout << endl << Veiculo::quantidade; //escreve a quantidade de veículos criados
+
+E considere a seguinte função:
+
+void escreve(Veiculo* veiculo){
+    veiculo->escreve();
+}
+
+Sabe-se que, a bem da verdade, a função acima não poderá receber instâncias de veículos, uma vez que veículos não poderão ser instanciados diretamente, ao contrário, apenas especializados em carros ou motos. Além disso, a função escreve() deverá exibir na tela modelo, ano e tração, caso receba uma instância de carro; ou modelo, ano e cilindradas, caso receba uma instância de moto.
+
+Implemente as três classes presentes neste enunciado, descrevendo-as:
+i. pelos atributos citados, observando as propriedades de encapsulamento e generalização; observar ainda as propriedades de membros estáticos;
+ii. e apenas pelos métodos necessários para prover, corretamente, as funcionalidades acima - não implemente os demais - observadas as propriedades da generalização e polimorfismo.
+
+a) Classe Veículo
+b) Classe Carro
+c) Classe Moto
+
+14) Observe a classe abaixo, representada em UML:
+
+Pessoa
+- nome : string
+- idade : inteiro
++ Pessoa()
++ setNome(string)
++ setIdade(inteiro)
++ getNome() : string
++ getIdade() : inteiro
++ ehMaior() : booleano
++ maisVelho(Pessoa) : Pessoa
+
+a) Para a classe acima, implemente o método ehMaior():booleano. Ele deve descrever uma operação que verifique se é uma pessoa maior em idade ou não.
+
+b) Construa a classe Aluno como uma especialização da classe Pessoa. Ela deverá acrescentar o atributo relativo ao número de matrícula do aluno. Deverá também prover um construtor com três argumentos: o número de matrícula do aluno, seu nome e sua idade.
+
+c) Para a classe da questão anterior, implemente o método maisVelho(Pessoa):Pessoa. Ele deve calcular e retornar a instância de Pessoa relativa à pessoa mais velha, a corrente ou aquela recebida por parâmetro.
+
+15) Considere uma matriz quadrada de reais de dimensão MAX x MAX. Implemente uma função inteira que receba tal matriz e retorne em qual posição da matriz quadrada está o maior valor, sendo: 0, caso o maior valor esteja na diagonal principal; +1, caso o maior valor esteja acima da diagonal principal; -1, caso esteja abaixo dela. Fique à vontade para distribuir a tarefa a mais que uma função, caso julgue necessário.
+
+class myMatrizes {
+public :
+    static int posicaoMaior(double M[][MAX_COL]);
+};
+
+int main() {
+    double M[MAX_LIN][MAX_COL];
+    leia(M);
+    int posicao = myMatrizes::posicaoMaior(M);
+    if(posicao==0) cout << "\nMaior valor posicionado na diagonal principal";
+    else if(posicao==1) cout << "\nMaior valor posicionado acima da diagonal principal";
+    else cout << "\nMaior valor posicionado abaixo da diagonal principal";
+}
+
+Implemente a função static int posicaoMaior(double M[][MAX_COL]) da classe myMatrizes. Observe ser ela evocada com o envio de uma matriz já preenchida.
+
+==================================================
+PARTE V: OO - TRATAMENTO DE EXCEÇÕES
+==================================================
+
+16) Implemente em seu Trabalho Prático Final o Controle de Exceções para o seguinte cenário:
+- Falta de espaço de memória primária ao criar as instâncias (objetos) das classes Aluno e Professor.
+
+17) Considere o trecho de código abaixo:
+
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+int main()
+{
+    float notas[] = {80, 65, 90, 75, 85};
+    int indice;
+    cout << "Informe o indice (-1 para sair): ";
+    cin >> indice;
+    while (indice != -1)
+    {
+        cout << notas[indice] << endl;
+        cout << "Informe o indice (-1 para sair): ";
+        cin >> indice;
+    }
+    return 0;
+}
+
+Crie uma versão em que uma tentativa de acessar uma posição inexistente do vetor seja tratada por um mecanismo de tratamento de exceção.
