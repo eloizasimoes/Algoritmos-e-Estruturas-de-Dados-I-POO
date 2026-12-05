@@ -1,0 +1,67 @@
+#include <iostream>
+using namespace std;
+
+// verifica se n é perfeito somando os divisores com laço
+bool ehPerfeitoIterativo(int n) {
+    int soma = 0;
+    bool perfeito = false;
+
+    // testa os candidatos de 1 até n-1 (o próprio n não entra)
+    for(int i = 1; i < n; i++){
+        if (n % i == 0){ // i é divisor de n
+            soma = soma +i;
+        }
+    }
+    // perfeito se a soma dos divisores for igual ao número
+    if (soma == n){
+        perfeito = true;
+    }
+
+    return perfeito;
+}
+
+// soma os divisores de n, a partir do candidato i, com recursão
+int somaDivisores(int n, int i) {
+    int soma;
+
+    if (i >= n) {
+        soma = 0; // acabaram os candidatos
+    } else if (n % i == 0) {
+        soma = i + somaDivisores(n, i + 1); // i é divisor: soma i ao resto
+    } else {
+        soma = somaDivisores(n, i + 1); // não é divisor: só avança
+    }
+
+    return soma;
+}
+
+// verifica se n é perfeito usando a soma recursiva
+bool ehPerfeitoRecursivo(int n) {
+    bool perfeito;
+
+    // começa pelo candidato 1; n > 0 evita que o 0 seja aceito
+    perfeito = (n > 0 && somaDivisores(n, 1) == n);
+
+    return perfeito;
+}
+
+int main() {
+    int n;
+
+    cout << "Digite um numero: ";
+    cin >> n;
+
+    if (ehPerfeitoIterativo(n)) {
+        cout << "Iterativa: " << n << " e um numero perfeito" << endl;
+    } else {
+        cout << "Iterativa: " << n << " nao e um numero perfeito" << endl;
+    }
+
+    if (ehPerfeitoRecursivo(n)) {
+        cout << "Recursiva: " << n << " e um numero perfeito" << endl;
+    } else {
+        cout << "Recursiva: " << n << " nao e um numero perfeito" << endl;
+    }
+
+    return 0;
+}
