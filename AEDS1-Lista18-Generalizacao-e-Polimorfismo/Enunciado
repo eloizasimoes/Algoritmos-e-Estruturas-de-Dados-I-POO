@@ -1,0 +1,35 @@
+# Simulador de Meios de Transporte
+
+## Generalização e Polimorfismo
+
+## Exercício
+
+Crie um programa em C++ que simule diferentes meios de transporte. Para isso:
+
+1. Crie uma classe abstrata chamada `Transporte` com:
+   - Um método virtual `void mover()`.
+
+2. Crie três classes derivadas (subclasses):
+   - `Bicicleta`
+   - `Carro`
+   - `Aviao`
+
+   Cada uma deve sobrescrever o método `mover()` imprimindo uma mensagem diferente, como:
+   - "Pedalando a bicicleta..."
+   - "Dirigindo o carro..."
+   - "Pilotando o avião..."
+
+3. Na função `main()`, crie um vetor de ponteiros para objetos do tipo `Transporte`. Em seguida, preencha todo o vetor armazenando aleatoriamente instâncias (objetos) de diferentes meios de transporte.
+
+4. Percorra o vetor e chame o método `mover()` para cada elemento. Analise, com calma e atenção, o resultado.
+
+### Exemplo de uso esperado
+
+    Transporte* t1 = new Bicicleta();
+    Transporte* t2 = new Carro();
+    Transporte* t3 = new Aviao();
+
+    t1->mover(); // "Pedalando a bicicleta..."
+    t2->mover(); // "Dirigindo o carro..."
+    t3->mover(); // "Pilotando o avião..."
+
