@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+
+const int NUM_LIN = 3;
+const int NUM_COL = 3;
+
+// C = A x B
+void produto(double A[][NUM_COL], double B[][NUM_COL], double C[][NUM_COL]) {
+
+    double soma;
+
+    for (int i = 0; i < NUM_LIN; i++) {
+        for (int j = 0; j < NUM_COL; j++) {
+
+            soma = 0; // zera a cada elemento de C
+
+            for (int k = 0; k < NUM_COL; k++) {
+                soma += A[i][k] * B[k][j];
+            }
+
+            C[i][j] = soma;
+        }
+    }
+}
+
+// lê uma matriz do teclado
+void ler(double M[][NUM_COL], char nome) {
+    for (int i = 0; i < NUM_LIN; i++) {
+        for (int j = 0; j < NUM_COL; j++) {
+            cout << nome << "[" << i << "][" << j << "]: ";
+            cin >> M[i][j];
+        }
+    }
+}
+
+// escreve uma matriz na tela
+void escrever(double M[][NUM_COL]) {
+    for (int i = 0; i < NUM_LIN; i++) {
+        for (int j = 0; j < NUM_COL; j++) {
+            cout << M[i][j] << " ";
+        }
+        cout << endl;
+    }
+}
+
+int main() {
+    double A[NUM_LIN][NUM_COL];
+    double B[NUM_LIN][NUM_COL];
+    double C[NUM_LIN][NUM_COL];
+
+    cout << "Preencha a matriz A:" << endl;
+    ler(A, 'A');
+
+    cout << "Preencha a matriz B:" << endl;
+    ler(B, 'B');
+
+    produto(A, B, C);
+
+    cout << "\nProduto C = A x B:" << endl;
+    escrever(C);
+
+    return 0;
+}
