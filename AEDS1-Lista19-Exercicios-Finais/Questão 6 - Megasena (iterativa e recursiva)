@@ -1,0 +1,42 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
+
+// sorteia 6 números de 1 a 60 com laço
+void sorteioIterativo(int v[]) {
+    for (int i = 0; i < 6; i++) {
+        v[i] = rand() % 60 + 1;
+    }
+}
+
+// sorteia 6 números de 1 a 60 com recursão
+void sorteioRecursivo(int v[], int qtd) {
+    if (qtd < 6) {
+        v[qtd] = rand() % 60 + 1;
+        sorteioRecursivo(v, qtd + 1);
+    }
+}
+
+// escreve os 6 números
+void escrever(int v[]) {
+    for (int i = 0; i < 6; i++) {
+        cout << v[i] << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    srand(time(0)); // semente do aleatório
+    int numeros[6];
+
+    sorteioIterativo(numeros);
+    cout << "Iterativa: ";
+    escrever(numeros);
+
+    sorteioRecursivo(numeros, 0);
+    cout << "Recursiva: ";
+    escrever(numeros);
+
+    return 0;
+}
