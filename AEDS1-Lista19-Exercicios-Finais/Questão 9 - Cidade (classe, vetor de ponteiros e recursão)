@@ -1,0 +1,105 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int TAM = 3; // número de cidades cadastradas
+
+class Cidade {
+private:
+    string nomeCidade;
+    int distanciaBH;
+
+public:
+    void setNome (string nomeCidade){
+        this->nomeCidade = nomeCidade;
+    }
+
+    void setDistancia (int distanciaBH){
+        this->distanciaBH = distanciaBH;
+    }
+
+    string getNome (){
+        return nomeCidade;
+    }
+
+    int getDistancia (){
+        return distanciaBH;
+    }
+
+    bool distanciaMenorOuIgual(int chave){
+        bool distancia = false;
+        if(distanciaBH <= chave){
+            distancia = true;
+        }
+        return distancia;
+    }
+};
+
+// item a: lista as cidades até 60 km de BH, com laço
+void listarBateVolta(Cidade* cidades[]){
+    for (int i = 0; i < TAM; i++){
+        if (cidades[i]->distanciaMenorOuIgual(60)){
+            cout << "Cidade: " << cidades[i]->getNome()
+                 << " - Distancia: " << cidades[i]->getDistancia() << " km" << endl;
+        }
+    }
+}
+
+// item b: mesma listagem, com recursão
+void listarBateVoltaRecursivo(Cidade* cidades[], int pos){
+    if (pos < TAM){
+        if (cidades[pos]->distanciaMenorOuIgual(60)){
+            cout << "Cidade: " << cidades[pos]->getNome()
+                 << " - Distancia: " << cidades[pos]->getDistancia() << " km" << endl;
+        }
+        listarBateVoltaRecursivo(cidades, pos + 1);
+    }
+}
+
+// item c: conta, com recursão, as cidades com distância maior que a chave
+int contarMaiores(Cidade* cidades[], int pos, int chave){
+    int total;
+
+    if (pos < TAM){
+        if (!cidades[pos]->distanciaMenorOuIgual(chave)){
+            total = 1 + contarMaiores(cidades, pos + 1, chave);
+        } else {
+            total = contarMaiores(cidades, pos + 1, chave);
+        }
+    } else {
+        total = 0;
+    }
+
+    return total;
+}
+
+int main() {
+    Cidade* cidades[10]; // espaço de sobra; só TAM posições são usadas
+
+    string nomes[] = {"Contagem", "Ouro Preto", "Betim"};
+    int distancias[] = {20, 100, 30};
+
+    // cria e preenche as cidades
+    for (int i = 0; i < TAM; i++){
+        cidades[i] = new Cidade();
+        cidades[i]->setNome(nomes[i]);
+        cidades[i]->setDistancia(distancias[i]);
+    }
+
+    cout << "Bate-e-volta (iterativo):" << endl;
+    listarBateVolta(cidades);
+
+    cout << "\nBate-e-volta (recursivo):" << endl;
+    listarBateVoltaRecursivo(cidades, 0);
+
+    int chave = 25;
+    cout << "\nCidades com distancia maior que " << chave << " km: "
+         << contarMaiores(cidades, 0, chave) << endl;
+
+    // libera a memória
+    for (int i = 0; i < TAM; i++){
+        delete cidades[i];
+    }
+
+    return 0;
+}
