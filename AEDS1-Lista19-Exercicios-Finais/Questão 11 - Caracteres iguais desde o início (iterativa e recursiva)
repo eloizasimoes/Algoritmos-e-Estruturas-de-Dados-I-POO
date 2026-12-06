@@ -1,0 +1,48 @@
+#include <iostream>
+#include <string>
+#include <cctype> // para tolower
+using namespace std;
+
+class myString {
+public:
+    // conta os caracteres iguais desde o início, com laço
+    // ignora maiúscula/minúscula
+    static int tamanhoIgual(string A, string B) {
+        int i = 0;
+
+        while(i < A.length() && i < B.length() && tolower(A[i]) == tolower(B[i])){
+            i++;
+        }
+
+        return i;
+    }
+
+    // conta os caracteres iguais desde o início, com recursão
+    // pos é a posição que está sendo comparada
+    static int tamanhoIgualRec(string A, string B, int pos) {
+        int total;
+
+        // acabou uma das strings ou achou diferença: para
+        if (pos >= A.length() || pos >= B.length() || tolower(A[pos]) != tolower(B[pos])) {
+            total = 0;
+        } else {
+            // posição igual: conta 1 e anda para a próxima
+            total = 1 + tamanhoIgualRec(A, B, pos + 1);
+        }
+
+        return total;
+    }
+};
+
+int main() {
+    string A, B;
+
+    cout << "\nDigite as duas strings: ";
+    cin >> A >> B;
+
+    cout << "\nCaracteres iguais desde o inicio (iterativo): " << myString::tamanhoIgual(A, B);
+    cout << "\nCaracteres iguais desde o inicio (recursivo): " << myString::tamanhoIgualRec(A, B, 0);
+    cout << endl;
+
+    return 0;
+}
