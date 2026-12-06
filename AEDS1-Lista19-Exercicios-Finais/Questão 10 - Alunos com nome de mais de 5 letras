@@ -1,0 +1,90 @@
+// ===== Questão 10: Alunos com nome de mais de 5 letras =====
+// (trecho da classe Aluno do Trabalho; depende de Pessoa e Data)
+
+// na declaração da classe Aluno:
+    bool nomeMaiorQue(int letras);
+    void leiaNomeNascimento();
+
+    // Operacoes sobre um vetor de ponteiros para 5 alunos
+    static const int TURMA = 5;
+    static void lerTurma(Aluno* (&turma)[TURMA]);
+    static int contarNomesLongos(Aluno* (&turma)[TURMA]);
+
+// implementação:
+
+/*
+ * Verifica se o nome do aluno tem mais de "letras" letras.
+ * Espacos nao contam e acentos (UTF-8, 2 bytes) contam como uma letra.
+ */
+bool Aluno::nomeMaiorQue(int letras) {
+    string nome = getNome();
+    int contador = 0;
+
+    for (char c : nome) {
+        bool continuacaoUtf8 = (c & 0xC0) == 0x80;
+
+        if (c != ' ' && !continuacaoUtf8) {
+            contador++;
+        }
+    }
+
+    return contador > letras;
+}
+
+// Le apenas o nome e a data de nascimento do aluno
+void Aluno::leiaNomeNascimento() {
+    leiaNome();
+
+    cout << "Data de nascimento:\n";
+    Data nascimento;
+    nascimento.leiaData();
+    setNascimento(nascimento.getDia(), nascimento.getMes(), nascimento.getAno());
+}
+
+/*
+ * Le um vetor de ponteiros para 5 alunos (nome e data de nascimento).
+ * for-each com referencia ao ponteiro (Aluno*&), para que o new
+ * fique gravado no vetor. Em caso de falta de memoria, avisa e
+ * as posicoes restantes ficam nullptr.
+ */
+void Aluno::lerTurma(Aluno* (&turma)[TURMA]) {
+    for (Aluno*& a : turma) {
+        a = nullptr;
+    }
+
+    int numero = 1;
+
+    try {
+        for (Aluno*& a : turma) {
+            a = new Aluno();
+
+            cout << "\n--- Aluno " << numero << " ---\n";
+            a->leiaNomeNascimento();
+            numero++;
+        }
+    } catch (bad_alloc& e) {
+        cout << "\nMemoria insuficiente: limite de recursos atingido.\n";
+    }
+}
+
+/*
+ * Retorna quantos alunos do vetor tem nome com mais de 5 letras.
+ * Percorre o vetor com for-each.
+ */
+int Aluno::contarNomesLongos(Aluno* (&turma)[TURMA]) {
+    int quantos = 0;
+
+    for (Aluno* a : turma) {
+        if (a != nullptr && a->nomeMaiorQue(5)) {
+            quantos++;
+        }
+    }
+
+    return quantos;
+}
+
+// no main do Trabalho (ou numa opção do menu):
+//   Aluno* turma[Aluno::TURMA];
+//   Aluno::lerTurma(turma);
+//   cout << "Alunos com nome de mais de 5 letras: " << Aluno::contarNomesLongos(turma) << endl;
+//   for (Aluno* a : turma) { delete a; }
