@@ -1,0 +1,63 @@
+#include <iostream>
+using namespace std;
+
+const int MAX_LIN = 3;
+const int MAX_COL = 3;
+
+class myMatrizes {
+private:
+    // 0 = diagonal principal, 1 = acima, -1 = abaixo
+    static int classificar(int linha, int coluna) {
+        int resultado;
+
+        if (linha == coluna) {
+            resultado = 0;
+        } else if (coluna > linha) {
+            resultado = 1;
+        } else {
+            resultado = -1;
+        }
+
+        return resultado;
+    }
+
+public:
+    // acha o maior valor e classifica a posição dele
+    static int posicaoMaior(double M[][MAX_COL]) {
+        double maior = M[0][0];
+        int linhaMaior = 0;
+        int colunaMaior = 0;
+
+        for (int i = 0; i < MAX_LIN; i++) {
+            for (int j = 0; j < MAX_COL; j++) {
+                if (M[i][j] > maior) {
+                    maior = M[i][j];
+                    linhaMaior = i;
+                    colunaMaior = j;
+                }
+            }
+        }
+
+        return classificar(linhaMaior, colunaMaior);
+    }
+};
+
+// lê a matriz do teclado
+void leia(double M[][MAX_COL]) {
+    for (int i = 0; i < MAX_LIN; i++) {
+        for (int j = 0; j < MAX_COL; j++) {
+            cout << "M[" << i << "][" << j << "]: ";
+            cin >> M[i][j];
+        }
+    }
+}
+
+int main() {
+    double M[MAX_LIN][MAX_COL];
+    leia(M);
+    int posicao = myMatrizes::posicaoMaior(M);
+    if (posicao == 0) cout << "\nMaior valor posicionado na diagonal principal" << endl;
+    else if (posicao == 1) cout << "\nMaior valor posicionado acima da diagonal principal" << endl;
+    else cout << "\nMaior valor posicionado abaixo da diagonal principal" << endl;
+    return 0;
+}
