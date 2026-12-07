@@ -1,0 +1,82 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Pessoa {
+private:
+    string nome;
+    int idade;
+
+public:
+    Pessoa() {
+        nome = "";
+        idade = 0;
+    }
+
+    void setNome(string nome) {
+        this->nome = nome;
+    }
+
+    void setIdade(int idade) {
+        this->idade = idade;
+    }
+
+    string getNome() {
+        return nome;
+    }
+
+    int getIdade() {
+        return idade;
+    }
+
+    // a) true se a pessoa é maior de idade (18 ou mais)
+    bool ehMaior() {
+        bool maior = false;
+        if (getIdade() >= 18){
+            maior = true;
+        }
+        return maior;
+    }
+
+    // c) devolve a mais velha entre a chamadora e a recebida
+    Pessoa maisVelho(Pessoa recebida) {
+        Pessoa chamadora = *this;     // quem chamou o método
+        Pessoa vencedora = chamadora; // começa assumindo que a chamadora ganha
+
+        if (recebida.getIdade() > chamadora.getIdade()) {
+            vencedora = recebida;     // a recebida é mais velha
+        }
+
+        return vencedora;
+    }
+};
+
+// b) Aluno é uma Pessoa com matrícula
+class Aluno : public Pessoa {
+private:
+    int matricula;
+
+public:
+    Aluno(int matricula, string nome, int idade) {
+        this->matricula = matricula;
+        setNome(nome);
+        setIdade(idade);
+    }
+};
+
+int main() {
+    Aluno ana(101, "Ana", 20);
+    Aluno bia(102, "Bia", 25);
+    Pessoa pedro;
+    pedro.setNome("Pedro");
+    pedro.setIdade(15);
+
+    cout << "Ana e maior de idade? " << ana.ehMaior() << endl;
+    cout << "Pedro e maior de idade? " << pedro.ehMaior() << endl;
+
+    cout << "Mais velha entre Ana e Bia: " << ana.maisVelho(bia).getNome() << endl;
+    cout << "Mais velha entre Bia e Ana: " << bia.maisVelho(ana).getNome() << endl;
+    cout << "Mais velho entre Pedro e Ana: " << pedro.maisVelho(ana).getNome() << endl;
+
+    return 0;
+}
