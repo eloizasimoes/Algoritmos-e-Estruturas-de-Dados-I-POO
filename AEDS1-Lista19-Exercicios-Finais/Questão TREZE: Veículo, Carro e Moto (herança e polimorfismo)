@@ -1,0 +1,95 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// a) Classe base abstrata (não pode ser instanciada)
+class Veiculo {
+protected:
+    string modelo;
+    int ano;
+
+public:
+    static int quantidade; // total de veículos criados
+
+    Veiculo() {
+        modelo = "";
+        ano = 0;
+        quantidade++;
+    }
+
+    Veiculo(string modelo, int ano) {
+        this->modelo = modelo;
+        this->ano = ano;
+        quantidade++;
+    }
+
+    virtual ~Veiculo() {} // permite delete correto via Veiculo*
+
+    virtual void escreve() = 0; // virtual puro
+};
+
+int Veiculo::quantidade = 0;
+
+// b) Carro: acrescenta tração
+class Carro : public Veiculo {
+private:
+    string tracao;
+
+public:
+    Carro() : Veiculo() {
+        tracao = "";
+    }
+
+    Carro(string modelo, int ano, string tracao) : Veiculo(modelo, ano) {
+        this->tracao = tracao;
+    }
+
+    void escreve() {
+        cout << "Carro - Modelo: " << modelo << ", Ano: " << ano
+             << ", Tracao: " << tracao << endl;
+    }
+};
+
+// c) Moto: acrescenta cilindradas
+class Moto : public Veiculo {
+private:
+    int cilindradas;
+
+public:
+    Moto() : Veiculo() {
+        cilindradas = 0;
+    }
+
+    Moto(string modelo, int ano, int cilindradas) : Veiculo(modelo, ano) {
+        this->cilindradas = cilindradas;
+    }
+
+    void escreve() {
+        cout << "Moto - Modelo: " << modelo << ", Ano: " << ano
+             << ", Cilindradas: " << cilindradas << endl;
+    }
+};
+
+void escreve(Veiculo* veiculo) {
+    veiculo->escreve(); // polimorfismo
+}
+
+int main() {
+    Veiculo* veiculo[4];
+    veiculo[0] = new Carro("Gol", 2020, "dianteira");
+    veiculo[1] = new Carro();
+    veiculo[2] = new Moto();
+    veiculo[3] = new Moto("XL125", 2019, 125);
+
+    cout << "Quantidade de veiculos: " << Veiculo::quantidade << endl;
+
+    for (int i = 0; i < 4; i++) {
+        escreve(veiculo[i]);
+    }
+
+    for (int i = 0; i < 4; i++) {
+        delete veiculo[i];
+    }
+
+    return 0;
+}
