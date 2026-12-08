@@ -1,0 +1,33 @@
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+int main()
+{
+    float notas[] = {80, 65, 90, 75, 85};
+    const int TAMANHO = 5;
+    int indice;
+
+    cout << "Informe o indice (-1 para sair): ";
+    cin >> indice;
+
+    while (indice != -1)
+    {
+        try {
+            // índice fora do vetor: lança a exceção
+            if ( indice < 0 || indice >= TAMANHO ) {
+                throw out_of_range("Indice inexistente");
+            }
+
+            cout << notas[indice] << endl;
+
+        } catch (out_of_range& e) {
+            // trata o erro e o laço continua
+            cout << e.what() << endl;
+        }
+
+        cout << "Informe o indice (-1 para sair): ";
+        cin >> indice;
+    }
+    return 0;
+}
