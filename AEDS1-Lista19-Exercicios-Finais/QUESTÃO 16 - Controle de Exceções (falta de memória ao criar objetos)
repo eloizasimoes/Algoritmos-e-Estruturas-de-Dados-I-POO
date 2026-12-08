@@ -1,0 +1,41 @@
+// =====================================================================
+// TRECHO DO TRABALHO PRÁTICO FINAL, não roda sozinho.
+// Depende de Pessoa, Aluno, Professor, TAM, MAX e do vetor de pessoas
+// que já existem no Trabalho.
+// =====================================================================
+
+// No topo do arquivo do Trabalho, junto dos outros includes:
+#include <new>        // bad_alloc (falta de memória)
+#include <stdexcept>  // runtime_error (limite de cadastros)
+
+// Função de cadastro, com tratamento de exceção:
+void cadastrarPessoa(string tipo) {
+    Pessoa* nova = nullptr; // começa vazia: se o new falhar, continua nullptr
+
+    try {
+        // limite de cadastros (exceção extra do Trabalho)
+        if (TAM >= MAX) {
+            throw runtime_error("Limite de cadastros atingido.");
+        }
+
+        // se faltar memória, o new lança bad_alloc e o programa
+        // pula direto para o catch correspondente
+        if (tipo == "Professor") {
+            nova = new Professor();
+        } else {
+            nova = new Aluno();
+        }
+
+        // ... aqui ficam as linhas do Trabalho que leem os dados de "nova"
+        //     e a guardam no vetor (incrementando TAM).
+        //     Depois de guardar no vetor, escreva: nova = nullptr;
+        //     (assim o delete do catch não apaga um objeto já cadastrado)
+
+    } catch (bad_alloc& e) {
+        // falta de memória primária ao criar Aluno ou Professor
+        cout << "\nMemoria insuficiente: limite de recursos atingido. Cadastro cancelado.\n";
+        delete nova; // seguro: delete em nullptr não faz nada
+    } catch (runtime_error& e) {
+        cout << "\n" << e.what() << " Retornando ao menu.\n";
+    }
+}
